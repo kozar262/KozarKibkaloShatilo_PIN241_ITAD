@@ -10,12 +10,25 @@
 Анализ рынка краткосрочной аренды в городе Барселона на основе данных Inside Airbnb.
 
 ## Структура репозитория
-- `data/` — данные (сырые и обработанные)
-- `docs/` — документация (Project Brief)
-- `notebooks/` — Jupyter-ноутбуки с анализом
-- `reports/` — графики и таблицы
+- `airflow/` — DAG `ingest_raw` (ЛР2)
+- `data/` — данные (`source/` — снимок источника, `raw/`, `processed/`)
+- `dbt/` — каркас dbt (используется в следующих работах)
+- `docs/` — Project Brief и отчёт о качестве данных
+- `notebooks/` — Jupyter-ноутбуки (`profile_quality.ipynb` — ЛР3)
+- `reports/` — графики, таблицы, доказательства ЛР2
+- `scripts/` — вспомогательные скрипты (`read_raw.py`)
 - `src/` — исходный код
 
+## Запуск
+```bash
+cp .env.example .env
+uv sync --locked
+docker compose up --build -d
+```
+Airflow: http://localhost:8080/, SeaweedFS: http://localhost:8888/buckets/
+
 ## Статус работы
-- [x] ЛР1: Project Brief
-- [ ] ЛР2: Разведочный анализ данных
+- [x] ЛР1: Project Brief — `docs/project_brief.md`
+- [x] ЛР2: Ingestion и слой raw — `airflow/dags/ingest_raw.py`, `reports/lab2_evidence/`
+- [x] ЛР3: Профилирование и качество данных — `notebooks/profile_quality.ipynb`, `docs/data_quality_report.md`
+- [ ] ЛР4: Аналитическая витрина (mart)
