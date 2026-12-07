@@ -13,8 +13,8 @@
 - `airflow/` — DAG `ingest_raw` (ЛР2)
 - `data/` — данные (`source/` — снимок источника, `raw/`, `processed/`)
 - `dbt/` — каркас dbt (используется в следующих работах)
-- `docs/` — Project Brief и отчёт о качестве данных
-- `notebooks/` — Jupyter-ноутбуки (`profile_quality.ipynb` — ЛР3)
+- `docs/` — Project Brief, отчёт о качестве данных, описание витрины (`mart.md`)
+- `notebooks/` — Jupyter-ноутбуки (`profile_quality.ipynb` — ЛР3, `build_mart.ipynb` — ЛР4)
 - `reports/` — графики, таблицы, доказательства ЛР2
 - `scripts/` — вспомогательные скрипты (`read_raw.py`)
 - `src/` — исходный код
@@ -31,4 +31,4 @@ Airflow: http://localhost:8080/, SeaweedFS: http://localhost:8888/buckets/
 - [x] ЛР1: Project Brief — `docs/project_brief.md`
 - [x] ЛР2: Ingestion и слой raw — `airflow/dags/ingest_raw.py`, `reports/lab2_evidence/`
 - [x] ЛР3: Профилирование и качество данных — `notebooks/profile_quality.ipynb`, `docs/data_quality_report.md`
-- [ ] ЛР4: Аналитическая витрина (mart)
+- [x] ЛР4: Аналитическая витрина — `notebooks/build_mart.ipynb`, `docs/mart.md`
