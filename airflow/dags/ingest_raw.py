@@ -47,9 +47,11 @@ with DAG(
     dag_id="ingest_raw",
     default_args=default_args,
     description="Загрузка сырых данных Inside Airbnb (Барселона) в Data Lake",
-    schedule=None,
-    start_date=datetime(2026, 10, 1),
-    catchup=False,
+    schedule="@daily",
+    start_date=datetime(2026, 11, 30),
+    end_date=datetime(2026, 11, 30),
+    catchup=True,
+    max_active_runs=1,
     tags=["lab2", "ingestion"],
 ) as dag:
     wait_for_primary_source = HttpSensor(

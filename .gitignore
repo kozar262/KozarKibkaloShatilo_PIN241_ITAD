@@ -52,3 +52,7 @@ infra/postgres_data/
 .DS_Store
 Thumbs.db
 Desktop.ini
+dbt/profiles.yml
+dbt/target/
+dbt/logs/
+dbt/.user.yml
