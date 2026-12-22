@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Неизменяемый снимок Inside Airbnb (Барселона).
+    tables:
+      - name: listings_raw
+        description: Объявления, одна строка на объявление.
+        config:
+          meta:
+            external_location: >-
+              read_csv_auto('s3://raw/inside_airbnb_barcelona/ingested_on={{ var("source_ingested_on") }}/listings.csv.gz',
+              header=true, sample_size=-1, hive_partitioning=false)
